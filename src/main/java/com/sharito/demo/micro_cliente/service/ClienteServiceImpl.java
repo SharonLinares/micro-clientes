@@ -23,8 +23,13 @@ public class ClienteServiceImpl implements ClienteService {
 		clienteEntity.setNombres(clienteEntity.getNombres());
 		clienteEntity.setPrimerApellido(clienteDto.getPrimerApellido());
 		clienteEntity.setSegundoApellido(clienteDto.getSegundoApellido());
-		clienteRepository.save(clienteEntity);
-
+		
+		if (this.clienteRepository.existsBycodigoCliente(clienteDto.getCodigoCliente())) {
+			clienteRepository.save(clienteEntity);
+		}else {
+			throw new IllegalArgumentException("ya existe alguien con este codigo de cliente");
+		}
+	
 		return clienteDto;
 	}
 

@@ -1,5 +1,6 @@
 package com.sharito.demo.micro_cliente.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,10 +14,13 @@ public class ClienteEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
-	private String codigoCliente;
+	
 	private String nombres;
 	private String primerApellido;
 	private String segundoApellido;
+
+	@Column(nullable = false, unique = true)
+	private String codigoCliente;
 
 	public Integer getId() {
 		return id;

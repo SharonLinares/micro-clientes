@@ -8,4 +8,8 @@ import com.sharito.demo.micro_cliente.entity.ClienteEntity;
 @Repository
 public interface ClienteRepository extends JpaRepository<ClienteEntity, Integer> {
 
+	
+	boolean  existsBycodigoCliente(String codigoCliente);
+	
+	
 }
