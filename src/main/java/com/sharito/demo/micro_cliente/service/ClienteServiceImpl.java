@@ -23,29 +23,42 @@ public class ClienteServiceImpl implements ClienteService {
 		clienteEntity.setNombres(clienteEntity.getNombres());
 		clienteEntity.setPrimerApellido(clienteDto.getPrimerApellido());
 		clienteEntity.setSegundoApellido(clienteDto.getSegundoApellido());
-		
+
 		if (this.clienteRepository.existsBycodigoCliente(clienteDto.getCodigoCliente())) {
 			clienteRepository.save(clienteEntity);
-		}else {
+		} else {
 			throw new IllegalArgumentException("ya existe alguien con este codigo de cliente");
 		}
-	
+
 		return clienteDto;
 	}
 
 	@Override
-	public ClienteDto actualizar(ClienteDto clienteDto, Integer id) {
-		ClienteEntity clienteEntity = clienteRepository.findById(id).orElse(null);
-		if (clienteEntity != null) {
-			clienteEntity.setCodigoCliente(clienteDto.getCodigoCliente());
-			clienteEntity.setNombres(clienteEntity.getNombres());
-			clienteEntity.setPrimerApellido(clienteDto.getPrimerApellido());
-			clienteEntity.setSegundoApellido(clienteDto.getSegundoApellido());
-			clienteRepository.save(clienteEntity);
+	public ClienteDto actualizar(ClienteDto clienteDto, String codigoCliente) {
+		verificarCliente(clienteDto, codigoCliente);
 
+		ClienteEntity clienteEntity = clienteRepository.findByCodigoCliente(codigoCliente);
+		clienteEntity.setCodigoCliente(clienteDto.getCodigoCliente());
+		clienteEntity.setNombres(clienteDto.getNombres());
+		clienteEntity.setPrimerApellido(clienteDto.getSegundoApellido());
+		clienteEntity.setSegundoApellido(clienteDto.getSegundoApellido());
+		clienteRepository.save(clienteEntity);
+		return clienteDto;
+	}
+
+	public void verificarCliente(ClienteDto clienteDto, String codigoCliente) {
+		if (clienteRepository.existsBycodigoCliente(codigoCliente)) {
+			if (!clienteDto.getCodigoCliente().equals(codigoCliente)) {
+				if (clienteRepository.existsBycodigoCliente(clienteDto.getCodigoCliente())) {
+					throw new IllegalArgumentException("este codigo ya existe");
+				}
+
+			}
+
+		} else {
+			throw new IllegalArgumentException("no existe este codigo de cliente");
 		}
 
-		return clienteDto;
 	}
 
 	@Override

@@ -8,7 +8,7 @@ public interface ClienteService {
 
 	public ClienteDto crear(ClienteDto clienteDto);
 
-	public ClienteDto actualizar(ClienteDto clienteDto, Integer id);
+	public ClienteDto actualizar(ClienteDto clienteDto, String codigoCliente);
 
 	public List<ClienteDto> consultarClientes();
 

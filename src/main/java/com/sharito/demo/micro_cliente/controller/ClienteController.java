@@ -34,8 +34,8 @@ public class ClienteController {
 	}
 	
 	@PutMapping("/actualizar/{id}")
-	public ResponseEntity<ClienteDto> actualizar(@RequestBody ClienteDto clienteDto, @PathVariable Integer id) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.actualizar(clienteDto, id));
+	public ResponseEntity<ClienteDto> actualizar(@RequestBody ClienteDto clienteDto, @PathVariable String codigoCliente) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.actualizar(clienteDto,  codigoCliente));
 	}
 	
 	
