@@ -12,6 +12,8 @@ public interface ClienteService {
 
 	public List<ClienteDto> consultarClientes();
 
+	boolean existsBycodigoCliente(String codigoCliente);
+
 	public void eliminar(Integer id);
 
 }

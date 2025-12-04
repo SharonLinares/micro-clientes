@@ -17,9 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sharito.demo.micro_cliente.dto.ClienteDto;
 import com.sharito.demo.micro_cliente.service.ClienteService;
 
-
-
-
 @RestController
 @RequestMapping("clientes")
 public class ClienteController {
@@ -27,29 +24,32 @@ public class ClienteController {
 	@Autowired
 	private ClienteService clienteService;
 
-	
 	@PostMapping
 	public ResponseEntity<ClienteDto> crear(@RequestBody ClienteDto clienteDto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.crear(clienteDto));
 	}
-	
+
 	@PutMapping("/actualizar/{id}")
-	public ResponseEntity<ClienteDto> actualizar(@RequestBody ClienteDto clienteDto, @PathVariable String codigoCliente) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.actualizar(clienteDto,  codigoCliente));
+	public ResponseEntity<ClienteDto> actualizar(@RequestBody ClienteDto clienteDto,
+			@PathVariable String codigoCliente) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.actualizar(clienteDto, codigoCliente));
 	}
-	
-	
+
 	@GetMapping("/consultarclientes")
 	public ResponseEntity<List<ClienteDto>> consultarAuto() {
 		return ResponseEntity.ok(clienteService.consultarClientes());
 	}
-	
+
+	@GetMapping("/existe/{codigoCliente}")
+	public ResponseEntity<Boolean> existsBycodigoCliente(@PathVariable String codigoCliente) {
+		return ResponseEntity.ok(clienteService.existsBycodigoCliente(codigoCliente));
+	}
+
 	@DeleteMapping("/eliminar/{id}")
 	public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
 		clienteService.eliminar(id);
 		return ResponseEntity.noContent().build();
 
 	}
-	
-	
+
 }

@@ -1,4 +1,4 @@
-package com.sharito.demo.micro_cliente.service;
+package com.sharito.demo.micro_cliente.service.impl;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.sharito.demo.micro_cliente.dto.ClienteDto;
 import com.sharito.demo.micro_cliente.entity.ClienteEntity;
 import com.sharito.demo.micro_cliente.repository.ClienteRepository;
+import com.sharito.demo.micro_cliente.service.ClienteService;
 
 @Service
 public class ClienteServiceImpl implements ClienteService {
@@ -18,18 +19,16 @@ public class ClienteServiceImpl implements ClienteService {
 
 	@Override
 	public ClienteDto crear(ClienteDto clienteDto) {
+		if (this.clienteRepository.existsBycodigoCliente(clienteDto.getCodigoCliente())) {
+			throw new IllegalArgumentException("ya existe alguien con este codigo de cliente");
+
+		}
 		ClienteEntity clienteEntity = new ClienteEntity();
 		clienteEntity.setCodigoCliente(clienteDto.getCodigoCliente());
 		clienteEntity.setNombres(clienteEntity.getNombres());
 		clienteEntity.setPrimerApellido(clienteDto.getPrimerApellido());
 		clienteEntity.setSegundoApellido(clienteDto.getSegundoApellido());
-
-		if (this.clienteRepository.existsBycodigoCliente(clienteDto.getCodigoCliente())) {
-			clienteRepository.save(clienteEntity);
-		} else {
-			throw new IllegalArgumentException("ya existe alguien con este codigo de cliente");
-		}
-
+		clienteRepository.save(clienteEntity);
 		return clienteDto;
 	}
 
@@ -82,6 +81,11 @@ public class ClienteServiceImpl implements ClienteService {
 			clienteRepository.deleteById(id);
 		}
 
+	}
+
+	@Override
+	public boolean existsBycodigoCliente(String codigoCliente) {
+		return clienteRepository.existsBycodigoCliente(codigoCliente);
 	}
 
 }
