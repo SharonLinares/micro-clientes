@@ -21,22 +21,26 @@ import com.sharito.demo.micro_cliente.service.ClienteService;
 @RequestMapping("clientes")
 public class ClienteController {
 
-	@Autowired
 	private ClienteService clienteService;
+
+	public ClienteController(ClienteService clienteService) {
+		super();
+		this.clienteService = clienteService;
+	}
 
 	@PostMapping
 	public ResponseEntity<ClienteDto> crear(@RequestBody ClienteDto clienteDto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.crear(clienteDto));
 	}
 
-	@PutMapping("/actualizar/{id}")
+	@PutMapping("/{codigoCliente}")
 	public ResponseEntity<ClienteDto> actualizar(@RequestBody ClienteDto clienteDto,
 			@PathVariable String codigoCliente) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.actualizar(clienteDto, codigoCliente));
+		return ResponseEntity.ok((clienteService.actualizar(clienteDto, codigoCliente)));
 	}
 
 	@GetMapping("/consultarclientes")
-	public ResponseEntity<List<ClienteDto>> consultarAuto() {
+	public ResponseEntity<List<ClienteDto>> consultarClientes() {
 		return ResponseEntity.ok(clienteService.consultarClientes());
 	}
 
@@ -45,7 +49,7 @@ public class ClienteController {
 		return ResponseEntity.ok(clienteService.existsBycodigoCliente(codigoCliente));
 	}
 
-	@DeleteMapping("/eliminar/{id}")
+	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
 		clienteService.eliminar(id);
 		return ResponseEntity.noContent().build();
